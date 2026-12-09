@@ -56,6 +56,8 @@ npm install
 npm start
 ```
 
+Before starting, copy `.env.example` to `.env` and fill in the EmailJS values.
+
 Build for production:
 
 ```bash
@@ -67,7 +69,6 @@ npm run build
 - Replace external image URLs with owned assets
 - Update copy and metadata
 - Convert old JSX patterns such as `class` to `className`
-- Move EmailJS configuration into environment variables
 - Improve accessibility and responsive polish
 - Add a stronger README-linked screenshot section
 

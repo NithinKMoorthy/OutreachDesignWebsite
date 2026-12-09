@@ -8,12 +8,14 @@ function contactPage() {
   function sendEmail(e) {
     e.preventDefault();
 
+    // REACT_APP_* values are inlined into the browser bundle at build time and
+    // remain client-visible; restrict the EmailJS account by allowed domain.
     emailjs
       .sendForm(
-        "service_rtx7yyv",
-        "template_9llovqi",
+        process.env.REACT_APP_EMAILJS_SERVICE_ID,
+        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
         e.target,
-        "user_4muNk615K0stkPXzPjStU"
+        process.env.REACT_APP_EMAILJS_USER_ID
       )
       .then(
         (result) => {
