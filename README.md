@@ -51,7 +51,10 @@ For my professional portfolio, I would frame this as an early client/agency webs
 
 ## Running locally
 
+Copy `.env.example` to `.env` and fill in the EmailJS values used by the contact form:
+
 ```bash
+cp .env.example .env
 npm install
 npm start
 ```
@@ -67,7 +70,6 @@ npm run build
 - Replace external image URLs with owned assets
 - Update copy and metadata
 - Convert old JSX patterns such as `class` to `className`
-- Move EmailJS configuration into environment variables
 - Improve accessibility and responsive polish
 - Add a stronger README-linked screenshot section
 
