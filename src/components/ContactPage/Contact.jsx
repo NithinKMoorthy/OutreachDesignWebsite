@@ -8,12 +8,15 @@ function contactPage() {
   function sendEmail(e) {
     e.preventDefault();
 
+    // EmailJS IDs come from build-time env vars (see .env.example).
+    // REACT_APP_* values are still bundled into the client; restrict the
+    // EmailJS account by allowed domains or move sending server-side.
     emailjs
       .sendForm(
-        "service_rtx7yyv",
-        "template_9llovqi",
+        process.env.REACT_APP_EMAILJS_SERVICE_ID,
+        process.env.REACT_APP_EMAILJS_TEMPLATE_ID,
         e.target,
-        "user_4muNk615K0stkPXzPjStU"
+        process.env.REACT_APP_EMAILJS_USER_ID
       )
       .then(
         (result) => {
